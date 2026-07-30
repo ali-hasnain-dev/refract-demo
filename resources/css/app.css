@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@source '../../vendor/refract/*/resources/js/**/*.{ts,tsx}';
+
+/* Enable Tailwind dark: variants when .dark is on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/*
+ * View Transitions API: cross-fade the entire page on dark/light and colour-
+ * theme switches. All pixels transition simultaneously — no per-element stagger.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 250ms;
+        animation-timing-function: ease;
+    }
+}
+
+/* Firefox fallback — used when View Transitions are not available. */
+.refract-theme-transition,
+.refract-theme-transition *,
+.refract-theme-transition *::before,
+.refract-theme-transition *::after {
+    transition:
+        color            250ms ease,
+        background-color 250ms ease,
+        border-color     250ms ease,
+        box-shadow       250ms ease,
+        fill             250ms ease,
+        stroke           250ms ease !important;
+    transition-delay: 0ms !important;
+}
